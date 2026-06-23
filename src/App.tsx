@@ -230,7 +230,7 @@ const DashboardScreen = ({ onNav }) => (
       {/* KPI row */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
         {[
-          { label: "Uudet liidit", value: "7", color: tokens.accent },
+          { label: "Uudet liidit", value: "8", color: tokens.accent },
           { label: "Avoimet tarj.", value: "3", color: tokens.orange },
           { label: "Kuun tulot", value: "4.2k", color: tokens.green },
         ].map((k, i) => (
@@ -245,7 +245,7 @@ const DashboardScreen = ({ onNav }) => (
       <Card>
         <div style={{ fontSize: 13, fontWeight: 600, color: tokens.text, marginBottom: 14 }}>Myyntiputki</div>
         {[
-          { stage: "Uusi liidi", count: 7, color: tokens.accent, pct: 100 },
+          { stage: "Uusi liidi", count: 8, color: tokens.accent, pct: 100 },
           { stage: "Kontaktoitu", count: 4, color: tokens.orange, pct: 57 },
           { stage: "Tarjous lähetetty", count: 3, color: "#9B59B6", pct: 43 },
           { stage: "Klousattu", count: 1, color: tokens.green, pct: 14 },
@@ -269,6 +269,7 @@ const DashboardScreen = ({ onNav }) => (
           <span onClick={() => onNav(1)} style={{ fontSize: 13, color: tokens.accent, cursor: "pointer", fontWeight: 500 }}>Kaikki →</span>
         </div>
         {[
+          { name: "Rakennus- ja Konetyö Mitapu", type: "Rakennus + 14 tn kaivuutyöt", status: "Uusi", statusColor: tokens.accent, time: "tänään" },
           { name: "Kami Works Oy", type: "Märkätila", status: "Uusi", statusColor: tokens.accent, time: "tänään" },
           { name: "Karhu24 Oy", type: "Kartoitus", status: "Yhteys otettu", statusColor: tokens.green, time: "tänään" },
           { name: "Peltonen LVI", type: "Kylpyhuone", status: "Tarjous", statusColor: tokens.orange, time: "eilen" },
@@ -352,6 +353,7 @@ const Liidilista = ({ onNav }) => (
 
       {/* List */}
       {[
+        { name: "Rakennus- ja Konetyö Mitapu", contact: "Mikko Punki", type: "Rakennustyöt + 14 tn telakaivinkone", value: "B2B", status: "Uusi", statusColor: tokens.accent, score: 88 },
         { name: "Kami Works Oy", contact: "Markus Tuominen", type: "Märkätilaremontti", value: "~4 800€", status: "Uusi", statusColor: tokens.accent, score: 92 },
         { name: "Karhu24 Oy", contact: "Kartoitusvaraus", type: "Kartoitus ke 22.4.", value: "—", status: "Aktiivinen", statusColor: tokens.green, score: 78 },
         { name: "Peltonen LVI", contact: "Mikko Peltonen", type: "Kylpyhuoneremontti", value: "~6 200€", status: "Tarjous", statusColor: tokens.orange, score: 65 },
@@ -386,23 +388,23 @@ const Liidilista = ({ onNav }) => (
 );
 
 const LiidiDetail = ({ onNav }) => (
-  <Phone title="Kami Works Oy" onBack={() => onNav(1)} showBack>
+  <Phone title="Rakennus- ja Konetyö Mitapu" onBack={() => onNav(1)} showBack>
     <div style={{ padding: "16px" }}>
       {/* Header card */}
       <Card style={{ marginBottom: 16, background: tokens.primary }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: "white" }}>Kami Works Oy</div>
-            <div style={{ fontSize: 13, color: "#8899AA", marginTop: 3 }}>Markus Tuominen</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: "white" }}>Rakennus- ja Konetyö Mitapu</div>
+            <div style={{ fontSize: 13, color: "#8899AA", marginTop: 3 }}>Mikko Punki</div>
           </div>
           <Badge color={tokens.accent}>Uusi</Badge>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           {[
-            { label: "Tyyppi", value: "Märkätila" },
-            { label: "Arvo", value: "~4 800€" },
-            { label: "Score", value: "92/100" },
-            { label: "Lähde", value: "WhatsApp" },
+            { label: "Tyyppi", value: "Rakennus + kaivuutyö" },
+            { label: "Y-tunnus", value: "2097998-1" },
+            { label: "Score", value: "88/100" },
+            { label: "Sijainti", value: "Alastaro, Loimaa" },
           ].map((d, i) => (
             <div key={i}>
               <div style={{ fontSize: 10, color: "#8899AA", letterSpacing: 0.5, textTransform: "uppercase" }}>{d.label}</div>
@@ -434,22 +436,37 @@ const LiidiDetail = ({ onNav }) => (
         ))}
       </div>
 
+      {/* Contact info */}
+      <Card style={{ marginBottom: 14 }}>
+        <div style={{ fontSize: 13, fontWeight: 600, color: tokens.text, marginBottom: 10 }}>Yhteystiedot</div>
+        {[
+          { label: "Puhelin", value: "050 377 9399" },
+          { label: "Sähköposti", value: "mikkopunki@gmail.com" },
+          { label: "Alue", value: "Alastaro, Loimaa (Varsinais-Suomi)" },
+        ].map((row, i) => (
+          <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "8px 0", borderBottom: i < 2 ? `1px solid ${tokens.border}` : "none" }}>
+            <span style={{ fontSize: 12, color: tokens.textLight }}>{row.label}</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: tokens.text, textAlign: "right" }}>{row.value}</span>
+          </div>
+        ))}
+      </Card>
+
       {/* Notes */}
       <Card style={{ marginBottom: 14 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: tokens.text, marginBottom: 10 }}>Muistiinpanot</div>
         <div style={{ fontSize: 13, color: tokens.textMid, lineHeight: 1.6, background: tokens.bgSubtle, padding: 12, borderRadius: 8 }}>
-          "Iltaa, olitte lähettäneet yrityksemme toimarille sähköpostia märkätilaremonteista ja tarjousta 35€/h hintaan koeprojektista..."
+          Erityisvaltti: rakennustöiden ja raskaiden kaivuutöiden yhdistelmä. Käytössä 14 tn telakaivinkone, joten sopii kohteisiin, joissa tarvitaan sekä rakennus- että maarakennusosaamista.
         </div>
-        <div style={{ fontSize: 11, color: tokens.textLight, marginTop: 8 }}>WhatsApp · 22.4.2026 klo 19:55</div>
+        <div style={{ fontSize: 11, color: tokens.textLight, marginTop: 8 }}>CRM-lisäys · 2026</div>
       </Card>
 
       {/* Timeline */}
       <Card style={{ marginBottom: 16 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: tokens.text, marginBottom: 14 }}>Aikajana</div>
         {[
-          { event: "Puhelu sovittu", time: "23.4. klo 8:00", icon: "📞", color: tokens.accent },
-          { event: "WhatsApp-viesti vastaanotettu", time: "22.4. klo 19:55", icon: "💬", color: tokens.green },
-          { event: "Liidi lisätty", time: "22.4. klo 20:01", icon: "✦", color: tokens.textLight },
+          { event: "Kontaktointi lisätty tehtäväksi", time: "2026", icon: "📞", color: tokens.accent },
+          { event: "Erityisvaltti kirjattu", time: "Rakennus + 14 tn kaivuutyöt", icon: "🏗️", color: tokens.green },
+          { event: "Liidi lisätty", time: "Alastaro, Loimaa", icon: "✦", color: tokens.textLight },
         ].map((t, i) => (
           <div key={i} style={{ display: "flex", gap: 12, marginBottom: i < 2 ? 14 : 0 }}>
             <div style={{
