@@ -48,7 +48,7 @@ export default async function DashboardPage() {
         </header>
 
         <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <KpiCard title="Uudet liidit" value="42" subtitle="Viimeiset 30 päivää" href="/leads?filter=new" filterLabel="liidit: uudet" />
+          <KpiCard title="Uudet liidit" value="43" subtitle="Viimeiset 30 päivää" href="/leads?filter=new" filterLabel="liidit: uudet" />
           <KpiCard title="Avoimet tarjoukset" value="18" subtitle="Käsittelyssä" href="/deals?status=open" filterLabel="tarjoukset: avoinna" />
           <KpiCard title="Konversio" value="31 %" tone="positive" subtitle="Liidi → asiakas" href="/analytics?metric=conversion" filterLabel="analytiikka: konversio" />
           <KpiCard title="Aktiiviset projektit" value="12" subtitle="Toimitus käynnissä" href="/projects?status=active" filterLabel="projektit: aktiiviset" />
@@ -78,7 +78,7 @@ export default async function DashboardPage() {
             <ul className="mt-4 space-y-3 text-sm text-zinc-300">
               <li>Soita Nordline Oy: tarjouskatselmus klo 10:00</li>
               <li>Lähetä uusittu sopimus: Aurora Digital</li>
-              <li>Valmistele demo: Polar Build -liidi</li>
+              <li>Kontaktoi Rakennus- ja Konetyö Mitapu: Mikko Punki, 050 377 9399</li>
               <li>Päivitä projektin kickoff-notes: Aava Systems</li>
             </ul>
           </article>
@@ -89,7 +89,7 @@ export default async function DashboardPage() {
               <RefreshCw size={18} className="text-eki-copper" />
             </div>
             <ul className="mt-4 space-y-3 text-sm text-zinc-300">
-              <li>Uusi liidi lisätty: Helmi Tech</li>
+              <li>Uusi liidi lisätty: Rakennus- ja Konetyö Mitapu (Loimaa)</li>
               <li>Tarjous hyväksytty: Solmu Consulting ({eur(32000)})</li>
               <li>Asiakastapaaminen kirjattu: Kallio Media</li>
               <li>Seurantatehtävä luotu: Tunturi Logistics</li>
